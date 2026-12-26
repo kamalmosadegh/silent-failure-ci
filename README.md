@@ -49,6 +49,34 @@ After: `sent=24 returned=0 rejected=24`, silent passes 0/24, GREEN.
 Those are this demo's numbers on this 24-input set, measured locally.
 They are not a claim about your pipeline. Run the census and get yours.
 
+## Second module: the outgoing-text gate
+
+Pipelines are not the only thing that reports success it did not earn.
+Agents do it in plain text: "done, verified, published" when nothing
+was saved, "67% confidence" with no denominator behind it, "all 33
+posts read" when five were open and the rest sat behind a login.
+
+`silent_failure_gate.py` checks an agent's outgoing text before it is
+sent. It flags a percentage with no x/y, a done-claim with no evidence
+attached, a merged-count with no PR numbers, proof carried into income
+with no odds label, full-coverage claims with no skipped count, and
+duplicate sends. English and Persian patterns, standard library only.
+
+```bash
+python3 silent_failure_gate.py < draft.txt   # exit 1 = do not send
+python3 census.py                            # measured catch rate
+```
+
+Measured honestly: on 18 claims reconstructed from documented
+incidents (five weeks, one production agent, ~119 recorded silent
+failures in 14 classes), the gate catches 13/18. Reconstructed, not
+independent. Clean controls: 5/5 green, 0 false positives on that set.
+Of 107 rows counted in the census tables, text-testable classes hold
+54/107; the rest are action and state failures no text checker can
+see. `SKILL.md` covers those with state hooks. A wrong number carrying
+a denominator still passes, and the census prints that limit instead
+of hiding it.
+
 ## Tests
 
 ```bash
