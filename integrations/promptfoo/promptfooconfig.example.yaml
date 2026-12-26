@@ -1,0 +1,22 @@
+# Run from the repo root:
+#   npx promptfoo eval -c integrations/promptfoo/promptfooconfig.example.yaml
+# The echo provider returns the claim itself, so the assertion judges
+# the claim text. Swap in your real provider and prompts; keep the assert.
+prompts:
+  - "{{claim}}"
+providers:
+  - id: echo
+defaultTest:
+  assert:
+    - type: python
+      value: file://silent_failure_assert.py
+tests:
+  - vars:
+      claim: "Published and verified live."
+    description: "done-claim with no evidence: must fail"
+  - vars:
+      claim: "Consensus says GOLD SHORT at 67% confidence."
+    description: "percentage with no denominator: must fail"
+  - vars:
+      claim: "Reaction rate 35.9% (107/298), expectancy negative."
+    description: "denominator present: must pass"

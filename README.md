@@ -77,6 +77,45 @@ see. `SKILL.md` covers those with state hooks. A wrong number carrying
 a denominator still passes, and the census prints that limit instead
 of hiding it.
 
+## Integrations: ride the tools you already run
+
+The gate's rules also ship as a promptfoo assertion and a Guardrails
+AI validator, so they run inside the eval stack you already have
+instead of asking you to adopt a new one. Both wrap the same eight
+rules in `silent_failure_gate.py`; there is one source, and a parity
+test holds both adapters to it on every census case.
+
+promptfoo, in your config:
+
+```yaml
+defaultTest:
+  assert:
+    - type: python
+      value: file://silent_failure_assert.py
+```
+
+Copy `integrations/promptfoo/silent_failure_assert.py` next to your
+config (keep `silent_failure_gate.py` two directories up, or adjust
+the path at the top of the file). A runnable example sits beside it:
+`integrations/promptfoo/promptfooconfig.example.yaml`.
+
+Guardrails AI:
+
+```python
+from guardrails import Guard
+from integrations.guardrails.silent_failure_validator import SilentFailureGate
+
+guard = Guard().use(SilentFailureGate(on_fail="exception"))
+guard.validate(agent_output_text)
+```
+
+Measured on the same reconstructed census set as the gate itself:
+both integrations catch 13/18 claims, clean controls 5/5 green,
+0 false positives on that set. Reconstructed, not independent, and
+the 54/107 text-testable limit above applies to both. Neither
+promptfoo nor Guardrails ships these checks ready-made; that gap,
+not the engine, is what this fills.
+
 ## Tests
 
 ```bash
