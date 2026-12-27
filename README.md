@@ -1,5 +1,19 @@
 # silent-failure-ci
 
+**One line in your CI. One number out: `silent_passes=X/24`.**
+
+```yaml
+- uses: kamalmosadegh/silent-failure-ci@main
+  with:
+    command: python3 your_pipeline.py
+```
+
+Your command reads one JSON payload on stdin; exit 0 means success,
+anything else means rejection. The check feeds it 24 corrupted, empty,
+truncated, and missing-field inputs. Every one it accepts is a silent
+pass, and a silent pass fails the build. Demo pipeline before fixes:
+`silent_passes=18/24` RED. After validation: `silent_passes=0/24` GREEN.
+
 Your pipeline crashed? Someone gets paged. Your pipeline swallowed the
 error, returned an empty list, and reported success? That one sits in
 production for weeks.

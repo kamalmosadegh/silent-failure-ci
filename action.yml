@@ -1,0 +1,14 @@
+name: "Silent Failure CI"
+description: "Feed your pipeline 24 corrupted inputs. Fail the build if any come back as success. Prints silent_passes=X/24."
+branding:
+  icon: "alert-triangle"
+  color: "red"
+inputs:
+  command:
+    description: "Your pipeline command. It reads one JSON payload on stdin; exit 0 means success, anything else means rejection."
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: python3 "${{ github.action_path }}/silent_failure_ci.py" ${{ inputs.command }}
