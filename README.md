@@ -3,7 +3,7 @@
 **One line in your CI. One number out: `silent_passes=X/24`.**
 
 ```yaml
-- uses: kamalmosadegh/silent-failure-ci@main
+- uses: kamalmosadegh/silent-failure-ci@v1
   with:
     command: python3 your_pipeline.py
 ```
