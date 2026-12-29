@@ -1,0 +1,40 @@
+name: Publish to MCP Registry
+
+on:
+  push:
+    tags: ["v1.1.0"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/kamalmosadegh/silent-failure-ci:1.1.0
+            ghcr.io/kamalmosadegh/silent-failure-ci:latest
+
+      - name: Publish to Official MCP Registry
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz" | tar -xz
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

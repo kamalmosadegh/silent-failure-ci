@@ -130,6 +130,47 @@ the 54/107 text-testable limit above applies to both. Neither
 promptfoo nor Guardrails ships these checks ready-made; that gap,
 not the engine, is what this fills.
 
+## MCP server: the same checks inside your agent
+
+The gate also runs as a local MCP server, so an agent can check its
+own output before it ships and count its silent passes with the
+denominator attached. Three tools: `check_agent_output` runs the
+eight gate rules over one text, `silent_pass_rate` turns a batch of
+green runs plus independent verdicts into `x/y`, and
+`corrupted_inputs` hands back the 24 bad inputs from the census.
+
+```bash
+docker run -i --rm ghcr.io/kamalmosadegh/silent-failure-ci:1.1.0
+# or, from a clone, no Docker and no dependencies:
+python3 mcp_server.py
+```
+
+Listed in the Official MCP Registry as
+`io.github.kamalmosadegh/silent-failure-ci`. It calls no model,
+opens no socket, and runs nothing you did not hand it as data.
+
+## The silent-pass rate, measured on fixtures
+
+Acceptance is not correctness, and a green run is not a checked run.
+The number nobody publishes is the silent-pass rate: green runs
+independently verified empty, wrong, or incomplete, divided by all
+green runs. `measurement/` holds a fixed set of 24 green-claimed
+agent outputs with ground truth fixed before any check ran, 12
+verified ok and 12 verified bad. On that set the rate before the
+gate is 12/24; the gate flags 10/12 of the bad ones and leaves
+2/24, with 0 false flags on the 12 verified-ok outputs. The two it
+misses claim a complete, clean result in words none of the eight
+rules match, which is printed in the output rather than hidden.
+
+```bash
+python3 measurement/run_measurement.py
+```
+
+Those fixtures are synthetic, modelled on documented failure
+classes. They are not live Copilot output, and 12/24 is not a claim
+about Copilot or any other agent. What transfers is the method:
+fixed inputs, verdicts fixed first, one number with its denominator.
+
 ## Tests
 
 ```bash
