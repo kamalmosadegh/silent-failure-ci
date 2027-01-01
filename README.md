@@ -149,6 +149,8 @@ Listed in the Official MCP Registry as
 `io.github.kamalmosadegh/silent-failure-ci`. It calls no model,
 opens no socket, and runs nothing you did not hand it as data.
 
+Count your own extraction free, instantly, nothing uploaded: https://kamalmosadegh.github.io/free-count/ — then gate the pipeline with silent-failure-ci.
+
 ## The silent-pass rate, measured on fixtures
 
 Acceptance is not correctness, and a green run is not a checked run.
