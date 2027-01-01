@@ -2,7 +2,7 @@ name: Publish to MCP Registry
 
 on:
   push:
-    tags: ["v1.1.0"]
+    tags: ["v1.1.1"]
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/kamalmosadegh/silent-failure-ci:1.1.0
+            ghcr.io/kamalmosadegh/silent-failure-ci:1.1.1
             ghcr.io/kamalmosadegh/silent-failure-ci:latest
 
       - name: Publish to Official MCP Registry
